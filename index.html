@@ -3,396 +3,499 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عيد أضحى مبارك</title>
-
+  <title>عيد أضحى سعيد يا روجي</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: "Tahoma", "Arial", sans-serif;
+    :root {
+      --pink: #ff8fc7;
+      --pink-2: #ff5fad;
+      --baby: #aee9ff;
+      --baby-2: #70cdf4;
+      --white: #ffffff;
+      --cream: #fff7fb;
+      --ink: #26364a;
+      --muted: #68778d;
+      --gold: #ffd166;
+      --green: #7bd88f;
+      --shadow: 0 24px 70px rgba(48, 65, 88, 0.18);
+      --soft: 0 14px 34px rgba(255, 95, 173, 0.18);
     }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
+      margin: 0;
       min-height: 100vh;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
+      font-family: Tahoma, Arial, sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(174, 233, 255, .95) 0 10%, transparent 24%),
+        radial-gradient(circle at 86% 10%, rgba(255, 143, 199, .70) 0 11%, transparent 26%),
+        radial-gradient(circle at 70% 82%, rgba(255, 209, 102, .42) 0 8%, transparent 22%),
+        linear-gradient(135deg, #fff7fb 0%, #ffffff 45%, #effaff 100%);
+    }
+
+    .page { position: relative; min-height: 100vh; padding: 24px 14px 42px; isolation: isolate; }
+    .container { max-width: 1180px; margin: 0 auto; }
+
+    .blob {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(2px);
+      opacity: .62;
+      z-index: -1;
+      animation: float 7s ease-in-out infinite;
+    }
+    .b1 { width: 220px; height: 220px; background: rgba(255,143,199,.42); top: 8%; right: -70px; }
+    .b2 { width: 280px; height: 280px; background: rgba(174,233,255,.52); bottom: 6%; left: -90px; animation-delay: -2s; }
+    .b3 { width: 110px; height: 110px; background: rgba(255,209,102,.55); top: 58%; right: 8%; animation-delay: -4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-24px) scale(1.05); }
+    }
+
+    .hero {
+      min-height: calc(100vh - 60px);
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 28px;
       align-items: center;
-      background: linear-gradient(135deg, #06142e, #0b2545, #134074);
-      color: white;
     }
 
-    .bg-glow {
-      position: absolute;
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(255, 212, 121, 0.35), transparent 70%);
-      top: -150px;
-      left: -120px;
-      animation: glowMove 7s infinite alternate ease-in-out;
+    .glass, .exam-card, .wish-card, .gate-card, .final-card {
+      background: rgba(255,255,255,.76);
+      border: 1px solid rgba(255,255,255,.88);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      border-radius: 34px;
     }
 
-    @keyframes glowMove {
-      from {
-        transform: translate(0, 0) scale(1);
-      }
-      to {
-        transform: translate(120px, 100px) scale(1.2);
-      }
-    }
-
-    .stars span {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: #fff;
-      border-radius: 50%;
-      animation: twinkle 2s infinite alternate;
-    }
-
-    @keyframes twinkle {
-      from {
-        opacity: 0.2;
-        transform: scale(0.7);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1.4);
-      }
-    }
-
-    .moon {
-      position: absolute;
-      top: 70px;
-      right: 90px;
-      width: 90px;
-      height: 90px;
-      background: #ffd56b;
-      border-radius: 50%;
-      box-shadow: 0 0 35px #ffd56b;
-      animation: floatMoon 4s infinite ease-in-out;
-    }
-
-    .moon::after {
+    .hero-text { padding: 36px; position: relative; overflow: hidden; }
+    .hero-text:before {
       content: "";
       position: absolute;
-      width: 90px;
-      height: 90px;
-      background: #0b2545;
-      border-radius: 50%;
-      right: -25px;
-      top: -5px;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,143,199,.18), transparent 36%), linear-gradient(310deg, rgba(174,233,255,.26), transparent 42%);
+      pointer-events: none;
     }
+    .hero-text > * { position: relative; }
 
-    @keyframes floatMoon {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-18px);
-      }
-    }
-
-    .lantern {
-      position: absolute;
-      top: 55px;
-      left: 90px;
-      font-size: 70px;
-      animation: swing 2.5s infinite ease-in-out;
-      transform-origin: top center;
-      filter: drop-shadow(0 0 15px #ffd56b);
-    }
-
-    @keyframes swing {
-      0%, 100% {
-        transform: rotate(-8deg);
-      }
-      50% {
-        transform: rotate(8deg);
-      }
-    }
-
-    .card {
-      position: relative;
-      z-index: 10;
-      width: 90%;
-      max-width: 560px;
-      padding: 40px 28px;
-      text-align: center;
-      border-radius: 28px;
-      background: rgba(255, 255, 255, 0.12);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
-      animation: cardEnter 1.2s ease forwards;
-    }
-
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(45px) scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .sheep {
-      font-size: 82px;
-      margin-bottom: 10px;
-      animation: sheepBounce 1.8s infinite ease-in-out;
-    }
-
-    @keyframes sheepBounce {
-      0%, 100% {
-        transform: translateY(0) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-14px) rotate(4deg);
-      }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      color: #cf4d91;
+      background: linear-gradient(90deg, rgba(255,143,199,.22), rgba(174,233,255,.38));
+      border: 1px solid rgba(239,90,168,.17);
+      font-weight: 900;
+      font-size: 14px;
     }
 
     h1 {
-      font-size: 42px;
-      margin-bottom: 15px;
-      color: #ffd56b;
-      text-shadow: 0 0 20px rgba(255, 213, 107, 0.8);
+      margin: 20px 0 14px;
+      font-size: clamp(43px, 7.4vw, 88px);
+      line-height: 1.03;
+      letter-spacing: -2px;
     }
-
-    .typing {
-      min-height: 34px;
-      font-size: 22px;
-      margin-bottom: 25px;
-      color: #fff7d6;
+    .grad {
+      color: transparent;
+      background: linear-gradient(90deg, var(--pink-2), var(--baby-2), #f2b42d);
+      -webkit-background-clip: text;
+      background-clip: text;
     }
-
-    .message {
-      font-size: 19px;
+    .lead {
+      margin: 0;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: clamp(17px, 2vw, 22px);
       line-height: 1.9;
-      margin-bottom: 30px;
-      color: #f6f6f6;
+      font-weight: 700;
     }
 
-    button {
-      border: none;
-      padding: 14px 28px;
-      border-radius: 40px;
-      background: linear-gradient(135deg, #ffd56b, #f59e0b);
-      color: #211400;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);
-      transition: 0.3s;
-    }
-
-    button:hover {
-      transform: translateY(-4px) scale(1.05);
-      box-shadow: 0 12px 35px rgba(245, 158, 11, 0.65);
-    }
-
-    .footer {
-      margin-top: 25px;
-      font-size: 15px;
-      opacity: 0.85;
-    }
-
-    .confetti {
-      position: fixed;
-      width: 10px;
-      height: 10px;
-      top: -10px;
-      animation: fall linear forwards;
-      z-index: 999;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(110vh) rotate(720deg);
-        opacity: 0;
-      }
-    }
-
-    .floating {
-      position: absolute;
-      bottom: -80px;
-      font-size: 35px;
-      animation: floatUp 8s linear infinite;
-      opacity: 0.75;
-    }
-
-    @keyframes floatUp {
-      from {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-      }
-      20% {
-        opacity: 0.9;
-      }
-      to {
-        transform: translateY(-115vh) rotate(360deg);
-        opacity: 0;
-      }
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 32px;
-      }
-
-      .typing {
-        font-size: 18px;
-      }
-
-      .message {
-        font-size: 16px;
-      }
-
-      .moon {
-        right: 35px;
-        top: 45px;
-        width: 65px;
-        height: 65px;
-      }
-
-      .moon::after {
-        width: 65px;
-        height: 65px;
-      }
-
-      .lantern {
-        left: 35px;
-        font-size: 50px;
-      }
-    }
-
-
-    .signature {
-      position: fixed;
-      bottom: 14px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      z-index: 50;
-      color: #ffd56b;
+    .type-box {
+      margin: 22px 0 24px;
+      min-height: 92px;
+      padding: 18px 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.66);
+      border: 1px dashed rgba(239,90,168,.42);
+      color: #40536b;
+      box-shadow: var(--soft);
+      font-weight: 900;
+      line-height: 1.85;
       font-size: 17px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-shadow: 0 0 15px rgba(255, 213, 107, 0.9);
-      animation: signatureGlow 2s infinite alternate ease-in-out;
     }
+    .caret { display: inline-block; width: 2px; height: 1.2em; background: var(--pink-2); vertical-align: -4px; margin-right: 4px; animation: blink .8s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
 
-    @keyframes signatureGlow {
-      from {
-        opacity: 0.75;
-        transform: translateY(0);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(-4px);
-      }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    button, .link-btn {
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 900;
+      border-radius: 999px;
+      padding: 14px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    button:hover, .link-btn:hover { transform: translateY(-3px); }
+    .primary { background: linear-gradient(135deg, var(--pink), var(--baby)); color: #26364a; box-shadow: 0 14px 30px rgba(255,95,173,.25); }
+    .secondary { background: rgba(255,255,255,.82); color: #46586f; border: 1px solid rgba(98,198,242,.35); }
+
+    .preview { display: grid; place-items: center; min-height: 570px; }
+    .card {
+      position: relative;
+      width: min(440px, 100%);
+      min-height: 555px;
+      border-radius: 42px;
+      padding: 26px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255,255,255,.94), rgba(255,247,251,.86)), linear-gradient(45deg, rgba(255,143,199,.34), rgba(174,233,255,.36));
+      border: 1px solid rgba(255,255,255,.95);
+      box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      animation: cardFloat 5s ease-in-out infinite;
+    }
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+    .card:before, .card:after { content:""; position:absolute; border-radius:50%; pointer-events:none; }
+    .card:before { width:240px; height:240px; background:rgba(255,143,199,.20); top:-80px; left:-65px; }
+    .card:after { width:280px; height:280px; background:rgba(174,233,255,.32); bottom:-105px; right:-100px; }
+
+    .moon { position:absolute; top:28px; left:28px; width:76px; height:76px; border-radius:50%; background:var(--gold); box-shadow:0 0 40px rgba(255,209,102,.42); }
+    .moon:after { content:""; position:absolute; width:76px; height:76px; border-radius:50%; right:-22px; top:-8px; background:#fff9fc; }
+    .stars span { position:absolute; z-index:3; font-size:20px; animation: twinkle 1.8s ease-in-out infinite; }
+    .stars span:nth-child(1){ top:82px; right:56px; }
+    .stars span:nth-child(2){ top:165px; left:50px; animation-delay:.4s; }
+    .stars span:nth-child(3){ bottom:130px; right:44px; animation-delay:.8s; }
+    .stars span:nth-child(4){ bottom:245px; left:88px; animation-delay:1.2s; }
+    @keyframes twinkle { 0%,100%{ transform:scale(1); opacity:.65; } 50%{ transform:scale(1.35) rotate(12deg); opacity:1; } }
+
+    .card-inner { position:relative; z-index:4; min-height:503px; display:flex; flex-direction:column; justify-content:space-between; text-align:center; }
+    .mode { align-self:flex-start; padding:9px 12px; border-radius:999px; background:rgba(174,233,255,.45); border:1px solid rgba(98,198,242,.30); color:#3f5b73; font-weight:900; font-size:13px; }
+    .name-block { margin-top:86px; }
+    .small { color:var(--muted); font-weight:900; margin-bottom:6px; }
+    .name { font-size:clamp(52px, 11vw, 82px); font-weight:900; color:var(--pink-2); text-shadow:0 8px 0 rgba(174,233,255,.35); letter-spacing:-1px; }
+    .nick { margin-top:6px; color:#5b7290; font-size:20px; font-weight:900; }
+
+    .score-ring { width:150px; height:150px; margin:20px auto 4px; border-radius:50%; display:grid; place-items:center; background: conic-gradient(var(--pink-2) 0 97%, rgba(174,233,255,.55) 97% 100%); box-shadow:0 14px 30px rgba(98,198,242,.20); position:relative; cursor:pointer; }
+    .score-ring:before { content:""; position:absolute; inset:12px; border-radius:50%; background:white; }
+    .score-ring div { position:relative; z-index:2; font-weight:900; color:#33465c; }
+    .score-ring strong { display:block; font-size:42px; color:var(--pink-2); line-height:1; }
+    .card-footer { padding:14px; border-radius:24px; background:rgba(255,255,255,.64); border:1px solid rgba(255,143,199,.15); color:#52677f; font-weight:900; line-height:1.75; }
+
+    .section { padding: 42px 0 0; }
+    .section-title { text-align:center; max-width:800px; margin:0 auto 20px; }
+    .section-title h2 { margin:0 0 10px; font-size:clamp(30px, 5vw, 50px); letter-spacing:-1px; }
+    .section-title p { margin:0; color:var(--muted); line-height:1.85; font-weight:800; }
+
+    .exam-card { padding:28px; display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:center; }
+    .paper { background:rgba(255,255,255,.72); border:1px solid rgba(174,233,255,.42); border-radius:26px; padding:20px; transform: rotate(-1.5deg); box-shadow:0 16px 34px rgba(48,65,88,.10); }
+    .paper h3 { margin:0 0 14px; font-size:26px; }
+    .rows { display:grid; gap:10px; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; background:#fff; border-radius:16px; padding:12px 14px; font-weight:900; color:#46586f; border:1px solid rgba(255,143,199,.15); }
+    .row span:last-child { color:var(--pink-2); }
+    .exam-text h2 { margin:0 0 10px; font-size:clamp(30px,5vw,50px); }
+    .exam-text p { color:var(--muted); font-size:18px; line-height:1.9; font-weight:800; }
+    .meter { height:16px; background:rgba(174,233,255,.45); border-radius:999px; overflow:hidden; margin:18px 0 10px; border:1px solid rgba(98,198,242,.22); }
+    .meter span { display:block; height:100%; width:97%; background:linear-gradient(90deg, var(--pink-2), var(--baby-2)); border-radius:999px; animation: fill 1.4s ease; }
+    @keyframes fill { from{ width:0; } to{ width:97%; } }
+
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .wish-card { min-height:215px; padding:22px; position:relative; overflow:hidden; transition:transform .18s ease, box-shadow .18s ease; }
+    .wish-card:hover { transform:translateY(-8px); box-shadow:0 28px 60px rgba(48,65,88,.20); }
+    .icon { width:54px; height:54px; border-radius:20px; display:grid; place-items:center; font-size:27px; background:linear-gradient(135deg, rgba(255,143,199,.28), rgba(174,233,255,.45)); margin-bottom:14px; }
+    .wish-card h3 { margin:0 0 10px; font-size:22px; }
+    .wish-card p { margin:0; color:var(--muted); line-height:1.85; font-weight:800; }
+
+    .gate-card { padding:28px; display:grid; grid-template-columns:.9fr 1.1fr; gap:24px; align-items:center; overflow:hidden; }
+    .gate { position:relative; height:330px; display:grid; place-items:center; }
+    .arch { width:230px; height:260px; border-radius:120px 120px 28px 28px; background:linear-gradient(135deg, #ffacd5, #c9f1ff); box-shadow:0 20px 44px rgba(98,198,242,.24); position:relative; cursor:pointer; overflow:hidden; border:10px solid rgba(255,255,255,.75); }
+    .arch:before { content:"كلية هندسة"; position:absolute; top:32px; left:0; right:0; text-align:center; font-weight:900; color:#34475d; font-size:24px; }
+    .door { position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:112px; height:142px; border-radius:60px 60px 14px 14px; background:#fff; border:4px solid rgba(255,143,199,.35); transition:transform .55s ease; transform-origin:right bottom; }
+    .arch.open .door { transform:translateX(-50%) rotateY(62deg); }
+    .engineer { position:absolute; font-size:62px; bottom:36px; left:50%; transform:translateX(-50%) scale(.75); opacity:0; transition:.45s ease; }
+    .arch.open .engineer { opacity:1; transform:translateX(-50%) scale(1); }
+    .gate-text h2 { margin:0 0 10px; font-size:clamp(30px,5vw,50px); }
+    .gate-text p { color:var(--muted); font-size:18px; line-height:1.9; font-weight:800; }
+    .mini-input { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+    .mini-input input { flex:1; min-width:150px; border:1px solid rgba(255,143,199,.25); background:#fff; border-radius:999px; padding:13px 16px; font:inherit; font-weight:900; color:#40536b; outline:none; }
+    .hint { margin-top:12px; color:#cf4d91; font-weight:900; line-height:1.7; min-height:28px; }
+
+    .final-card { margin-top:18px; padding:30px; text-align:center; position:relative; overflow:hidden; }
+    .final-card:before { content:""; position:absolute; inset:18px; border-radius:26px; border:2px dashed rgba(239,90,168,.26); pointer-events:none; }
+    .final-card > * { position:relative; }
+    .stamp { display:inline-block; margin:14px auto 18px; padding:12px 20px; border-radius:18px; color:#40576e; background:linear-gradient(135deg, rgba(255,143,199,.24), rgba(174,233,255,.45)); border:1px solid rgba(98,198,242,.32); font-weight:900; transform:rotate(-2deg); }
+    .message-board { max-width:820px; margin:0 auto; background:rgba(255,255,255,.70); border:1px solid rgba(174,233,255,.42); border-radius:24px; padding:18px; }
+    .message-board p { margin:0 0 14px; color:#4c6078; font-weight:900; line-height:1.9; min-height:70px; }
+    .choice-row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+    .tiny { padding:10px 14px; background:#fff; color:#4c6078; border:1px solid rgba(255,143,199,.24); font-size:13px; }
+
+    .footer { text-align:center; color:var(--muted); padding:34px 0 0; line-height:1.8; font-weight:900; }
+    .confetti { position:fixed; top:-20px; width:10px; height:16px; z-index:99; border-radius:4px; pointer-events:none; animation:fall linear forwards; opacity:.95; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
+    .emoji { position:fixed; z-index:100; pointer-events:none; font-size:32px; animation:up 1.2s ease forwards; }
+    @keyframes up { from{ transform:translateY(0) scale(.8); opacity:1; } to{ transform:translateY(-92px) scale(1.42) rotate(15deg); opacity:0; } }
+
+    @media (max-width: 930px) {
+      .hero, .exam-card, .gate-card { grid-template-columns:1fr; }
+      .preview { min-height:auto; padding-top:18px; }
+      .grid { grid-template-columns:1fr; }
+    }
+    @media (max-width: 560px) {
+      .page { padding:16px 12px 34px; }
+      .hero-text, .exam-card, .gate-card, .final-card { border-radius:26px; padding:22px; }
+      .card { min-height:520px; border-radius:32px; }
+      .card-inner { min-height:468px; }
+      .actions button, .actions a { width:100%; }
+      .gate { height:270px; }
+      .arch { transform:scale(.86); }
     }
   </style>
 </head>
-
 <body>
+  <main class="page">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
 
-  <div class="bg-glow"></div>
-  <div class="moon"></div>
-  <div class="lantern">🏮</div>
+    <div class="container">
+      <section class="hero" id="top">
+        <div class="glass hero-text">
+          <span class="badge"> Happy Eid!</span>
+          <h1>كل سنة وانتي طيبة يا <span class="grad">روجي</span></h1>
+          <p class="lead">
+            كارت عيد أضحى مخصوص لريتاج، بألوانها المفضلة: بينك، أبيض، وبيبي بلو.
+            وفيه دعوة رسمية من القلب: 97% وثانوية عامة تعدي بسلام وتدخلي هندسة إن شاء الله.
+          </p>
+          <div class="type-box"><span id="typeText"></span><span class="caret"></span></div>
+          <div class="actions">
+            <button class="primary" id="partyBtn">شغّلي أجواء العيد ✨</button>
+            <a href="#engineering" class="link-btn secondary">افتحي بوابة هندسة 🏛️</a>
+          </div>
+        </div>
 
-  <div class="stars" id="stars"></div>
+        <div class="preview">
+          <div class="card" id="tiltCard">
+            <div class="moon"></div>
+            <div class="stars"><span>✦</span><span>✧</span><span>✦</span><span>✧</span></div>
+            <div class="card-inner">
+              <div class="mode">ثانوية عامة Edition</div>
+              <div class="name-block">
+                <div class="small">إلى ريتاج</div>
+                <div class="name">روجي</div>
+                <div class="nick">اللي هتجيب 97% وتريحنا من الصياح</div>
+                <div class="score-ring" id="scoreRing" title="دوسي عليا"><div><strong>97%</strong>إن شاء الله</div></div>
+              </div>
+              <div class="card-footer">
+                عيد أضحى سعيد يا روجي 🌙<br />
+                ربنا يوفقك، يسهّلك، ويجبر بخاطرك بالنتيجة اللي نفسك فيها.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-  <div class="card">
-    <div class="sheep">🐑</div>
+      <section class="section" id="exam">
+        <div class="exam-card">
+          <div class="paper">
+            <h3>نتيجة روجي المتوقعة</h3>
+            <div class="rows">
+              <div class="row"><span>التركيز</span><span>مطلوب 100%</span></div>
+              <div class="row"><span>الصياح</span><span>هيقل بعد النتيجة</span></div>
+              <div class="row"><span>الدعاء</span><span>شغال 24/7</span></div>
+              <div class="row"><span>الهدف</span><span>97% + هندسة</span></div>
+            </div>
+          </div>
+          <div class="exam-text">
+            <h2>دعوة النجاح الرسمية</h2>
+            <p>
+              يا رب ريتاج تجيب 97%، وتدخل هندسة، وتفرح أهلها، وتفرحنا،
+              والأهم إن فترة الثانوية تعدي عليها خفيفة من غير توتر زيادة.
+            </p>
+            <div class="meter"><span></span></div>
+            <button class="primary" id="duaBtn">ابعت دعوة لروجي 🤲</button>
+          </div>
+        </div>
+      </section>
 
-    <h1>عيد أضحى مبارك</h1>
+      <section class="section">
+        <div class="section-title">
+          <h2>ليه روجي تستاهل الكارت ده؟</h2>
+          <p>عشان دي مش رسالة واتساب عادية، دي معايدة فيها عيد وثانوية وهندسة وصياح محسوب.</p>
+        </div>
+        <div class="grid">
+          <article class="wish-card">
+            <div class="icon">🌙</div>
+            <h3>عيد أضحى</h3>
+            <p>كل سنة وانتي طيبة يا روجي، عيدك أبيض وبينك وبيبي بلو زي ذوقك بالظبط.</p>
+          </article>
+          <article class="wish-card">
+            <div class="icon">📚</div>
+            <h3>ثانوية عامة</h3>
+            <p>ربنا يديكي على قد تعبك، ويبدل التوتر بفرحة كبيرة يوم النتيجة.</p>
+          </article>
+          <article class="wish-card">
+            <div class="icon">🏗️</div>
+            <h3>هندسة</h3>
+            <p>إن شاء الله نشوفك مهندسة قد الدنيا، وتبقي بتصممي مستقبل جامد لنفسك.</p>
+          </article>
+        </div>
+      </section>
 
-    <div class="typing" id="typing"></div>
+      <section class="section" id="engineering">
+        <div class="gate-card">
+          <div class="gate">
+            <div class="arch" id="arch">
+              <div class="door"></div>
+              <div class="engineer">👷‍♀️</div>
+            </div>
+          </div>
+          <div class="gate-text">
+            <h2>بوابة هندسة السرية</h2>
+            <p>
+              اكتبي الرقم السحري وافتحي البوابة. الرقم معروف طبعًا: النسبة اللي كلنا بندعيلك بيها.
+            </p>
+            <div class="mini-input">
+              <input id="scoreInput" type="text" placeholder="اكتبي 97" inputmode="numeric" />
+              <button class="primary" id="unlockBtn">افتح البوابة</button>
+            </div>
+            <div class="hint" id="hint">تلميح: الرقم اللي هيخلينا نبطل نسمع صياح الثانوية.</div>
+          </div>
+        </div>
+      </section>
 
-    <p class="message">
-      كل عام وأنتم بخير، أعاده الله عليكم بالخير واليمن والبركات،  
-      وتقبل الله منا ومنكم صالح الأعمال.
-    </p>
+      <section class="section">
+        <div class="final-card">
+          <h2>شهادة تقدير روجي</h2>
+          <div class="stamp">معتمدة من لجنة: تعبنا من الصياح بس بنحبك كصاحبتنا</div>
+          <div class="message-board">
+            <p id="wishText">اختاري معايدة من دول، أو خليها على الرسالة الأساسية: ربنا ينجحك ويفرحك ويحققلك اللي نفسك فيه.</p>
+            <div class="choice-row">
+              <button class="tiny" data-msg="يا روجي، كل سنة وانتي طيبة. ربنا يرزقك هدوء في المذاكرة، ثبات في الامتحانات، وفرحة كبيرة يوم النتيجة.">دعوة هادية</button>
+              <button class="tiny" data-msg="يا رب ريتاج تجيب 97% وتدخل هندسة، ونحتفل بيها احتفال رسمي ونقفل ملف صياح الثانوية للأبد.">دعوة 97%</button>
+              <button class="tiny" data-msg="عيد أضحى سعيد يا صاحبة الذوق البينك والبيبي بلو. ربنا يجعل أيامك كلها نجاح وستر وفرحة.">معايدة العيد</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    <button onclick="celebrate()">اضغط للمباركة 🎉</button>
-
-    <div class="footer">
-      مع خالص التهاني والمحبة 🌙
+      <footer class="footer">
+        Made specially for Retaj — Rogi ✨from Youssef <br />
+        Eid + Thanaweya + 97% + Engineering, in one unforgettable card.
+      </footer>
     </div>
-  </div>
-
-  <div class="signature">يوسف محمود</div>
+  </main>
 
   <script>
-    const name = "أحبابي"; 
-    const text = `كل سنة وأنتم طيبين يا ${name} 🤍`;
-    const typingElement = document.getElementById("typing");
-
+    const message = "يا روجي، كل سنة وانتي طيبة. ربنا ينجحك، يسهّلك الثانوية، يفرحك بـ 97%، ويدخلك هندسة إن شاء الله... عشان بصراحة تعبنا من الصياح بس بندعمك جدًا.";
+    const typeText = document.getElementById("typeText");
     let index = 0;
 
-    function typeText() {
-      if (index < text.length) {
-        typingElement.innerHTML += text.charAt(index);
+    function typeWriter() {
+      if (index <= message.length) {
+        typeText.textContent = message.slice(0, index);
         index++;
-        setTimeout(typeText, 90);
+        setTimeout(typeWriter, 42);
       }
     }
+    typeWriter();
 
-    typeText();
-
-    const starsContainer = document.getElementById("stars");
-
-    for (let i = 0; i < 45; i++) {
-      const star = document.createElement("span");
-      star.style.left = Math.random() * 100 + "vw";
-      star.style.top = Math.random() * 100 + "vh";
-      star.style.animationDelay = Math.random() * 2 + "s";
-      starsContainer.appendChild(star);
-    }
-
-    const icons = ["🌙", "⭐", "✨", "🕋", "🐑"];
-
-    function createFloatingIcon() {
-      const icon = document.createElement("div");
-      icon.classList.add("floating");
-      icon.innerHTML = icons[Math.floor(Math.random() * icons.length)];
-      icon.style.left = Math.random() * 100 + "vw";
-      icon.style.animationDuration = 6 + Math.random() * 5 + "s";
-      document.body.appendChild(icon);
-
-      setTimeout(() => {
-        icon.remove();
-      }, 11000);
-    }
-
-    setInterval(createFloatingIcon, 900);
-
-    function celebrate() {
-      for (let i = 0; i < 90; i++) {
-        const piece = document.createElement("div");
-        piece.classList.add("confetti");
-
+    function confetti(amount = 90) {
+      const colors = ["#ff8fc7", "#ff5fad", "#aee9ff", "#ffffff", "#ffd166"];
+      for (let i = 0; i < amount; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
         piece.style.left = Math.random() * 100 + "vw";
-        piece.style.backgroundColor = randomColor();
-        piece.style.animationDuration = 2 + Math.random() * 3 + "s";
-        piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
-
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = 2.1 + Math.random() * 2.4 + "s";
+        piece.style.animationDelay = Math.random() * .3 + "s";
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
         document.body.appendChild(piece);
-
-        setTimeout(() => {
-          piece.remove();
-        }, 5000);
+        setTimeout(() => piece.remove(), 5200);
       }
     }
 
-    function randomColor() {
-      const colors = ["#ffd56b", "#ffffff", "#22c55e", "#38bdf8", "#f97316", "#e879f9"];
-      return colors[Math.floor(Math.random() * colors.length)];
+    function emoji(x, y, icon) {
+      const e = document.createElement("span");
+      e.className = "emoji";
+      e.textContent = icon;
+      e.style.left = x + "px";
+      e.style.top = y + "px";
+      document.body.appendChild(e);
+      setTimeout(() => e.remove(), 1300);
     }
-  </script>
 
+    document.getElementById("partyBtn").addEventListener("click", (event) => {
+      confetti(120);
+      emoji(event.clientX, event.clientY, "🌙");
+      emoji(event.clientX - 44, event.clientY + 20, "✨");
+      emoji(event.clientX + 38, event.clientY + 16, "📚");
+    });
+
+    document.getElementById("duaBtn").addEventListener("click", (event) => {
+      confetti(75);
+      emoji(event.clientX, event.clientY, "🤲");
+      document.getElementById("wishText").textContent = "اللهم وفق ريتاج، سهّل عليها، قوّي قلبها، فرّحها بالنتيجة، واكتب لها الخير في هندسة يا رب.";
+    });
+
+    document.getElementById("scoreRing").addEventListener("click", (event) => {
+      confetti(55);
+      emoji(event.clientX, event.clientY, "97%");
+    });
+
+    const arch = document.getElementById("arch");
+    const input = document.getElementById("scoreInput");
+    const hint = document.getElementById("hint");
+
+    function unlockGate(event) {
+      const value = input.value.replace(/[^0-9]/g, "");
+      if (value === "97") {
+        arch.classList.add("open");
+        hint.textContent = "البوابة اتفتحت: مبروك مقدماً يا مهندسة روجي!";
+        confetti(130);
+        if (event) emoji(event.clientX, event.clientY, "🏛️");
+      } else {
+        hint.textContent = "قريبة... اكتبي 97 عشان نفتح بوابة هندسة.";
+        arch.classList.remove("open");
+      }
+    }
+
+    document.getElementById("unlockBtn").addEventListener("click", unlockGate);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") unlockGate(event);
+    });
+
+    document.querySelectorAll(".tiny").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("wishText").textContent = btn.dataset.msg;
+        confetti(32);
+      });
+    });
+
+    const tiltCard = document.getElementById("tiltCard");
+    tiltCard.addEventListener("mousemove", (event) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const rotateY = ((x / rect.width) - .5) * -8;
+      const rotateX = ((y / rect.height) - .5) * 8;
+      tiltCard.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+    tiltCard.addEventListener("mouseleave", () => { tiltCard.style.transform = ""; });
+
+    window.addEventListener("load", () => setTimeout(() => confetti(55), 650));
+  </script>
 </body>
 </html>
