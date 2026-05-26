@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد أضحى مبارك</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Tahoma", "Arial", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #06142e, #0b2545, #134074);
+      color: white;
+    }
+
+    .bg-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 212, 121, 0.35), transparent 70%);
+      top: -150px;
+      left: -120px;
+      animation: glowMove 7s infinite alternate ease-in-out;
+    }
+
+    @keyframes glowMove {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+      to {
+        transform: translate(120px, 100px) scale(1.2);
+      }
+    }
+
+    .stars span {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: 0.2;
+        transform: scale(0.7);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.4);
+      }
+    }
+
+    .moon {
+      position: absolute;
+      top: 70px;
+      right: 90px;
+      width: 90px;
+      height: 90px;
+      background: #ffd56b;
+      border-radius: 50%;
+      box-shadow: 0 0 35px #ffd56b;
+      animation: floatMoon 4s infinite ease-in-out;
+    }
+
+    .moon::after {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 90px;
+      background: #0b2545;
+      border-radius: 50%;
+      right: -25px;
+      top: -5px;
+    }
+
+    @keyframes floatMoon {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-18px);
+      }
+    }
+
+    .lantern {
+      position: absolute;
+      top: 55px;
+      left: 90px;
+      font-size: 70px;
+      animation: swing 2.5s infinite ease-in-out;
+      transform-origin: top center;
+      filter: drop-shadow(0 0 15px #ffd56b);
+    }
+
+    @keyframes swing {
+      0%, 100% {
+        transform: rotate(-8deg);
+      }
+      50% {
+        transform: rotate(8deg);
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 90%;
+      max-width: 560px;
+      padding: 40px 28px;
+      text-align: center;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+      animation: cardEnter 1.2s ease forwards;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(45px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sheep {
+      font-size: 82px;
+      margin-bottom: 10px;
+      animation: sheepBounce 1.8s infinite ease-in-out;
+    }
+
+    @keyframes sheepBounce {
+      0%, 100% {
+        transform: translateY(0) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(4deg);
+      }
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      color: #ffd56b;
+      text-shadow: 0 0 20px rgba(255, 213, 107, 0.8);
+    }
+
+    .typing {
+      min-height: 34px;
+      font-size: 22px;
+      margin-bottom: 25px;
+      color: #fff7d6;
+    }
+
+    .message {
+      font-size: 19px;
+      line-height: 1.9;
+      margin-bottom: 30px;
+      color: #f6f6f6;
+    }
+
+    button {
+      border: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #ffd56b, #f59e0b);
+      color: #211400;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(245, 158, 11, 0.65);
+    }
+
+    .footer {
+      margin-top: 25px;
+      font-size: 15px;
+      opacity: 0.85;
+    }
+
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall linear forwards;
+      z-index: 999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .floating {
+      position: absolute;
+      bottom: -80px;
+      font-size: 35px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.75;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 32px;
+      }
+
+      .typing {
+        font-size: 18px;
+      }
+
+      .message {
+        font-size: 16px;
+      }
+
+      .moon {
+        right: 35px;
+        top: 45px;
+        width: 65px;
+        height: 65px;
+      }
+
+      .moon::after {
+        width: 65px;
+        height: 65px;
+      }
+
+      .lantern {
+        left: 35px;
+        font-size: 50px;
+      }
+    }
+
+
+    .signature {
+      position: fixed;
+      bottom: 14px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 50;
+      color: #ffd56b;
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px rgba(255, 213, 107, 0.9);
+      animation: signatureGlow 2s infinite alternate ease-in-out;
+    }
+
+    @keyframes signatureGlow {
+      from {
+        opacity: 0.75;
+        transform: translateY(0);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(-4px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-glow"></div>
+  <div class="moon"></div>
+  <div class="lantern">🏮</div>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="card">
+    <div class="sheep">🐑</div>
+
+    <h1>عيد أضحى مبارك</h1>
+
+    <div class="typing" id="typing"></div>
+
+    <p class="message">
+      كل عام وأنتم بخير، أعاده الله عليكم بالخير واليمن والبركات،  
+      وتقبل الله منا ومنكم صالح الأعمال.
+    </p>
+
+    <button onclick="celebrate()">اضغط للمباركة 🎉</button>
+
+    <div class="footer">
+      مع خالص التهاني والمحبة 🌙
+    </div>
+  </div>
+
+  <div class="signature">يوسف محمود</div>
+
+  <script>
+    const name = "أحبابي"; 
+    const text = `كل سنة وأنتم طيبين يا ${name} 🤍`;
+    const typingElement = document.getElementById("typing");
+
+    let index = 0;
+
+    function typeText() {
+      if (index < text.length) {
+        typingElement.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeText, 90);
+      }
+    }
+
+    typeText();
+
+    const starsContainer = document.getElementById("stars");
+
+    for (let i = 0; i < 45; i++) {
+      const star = document.createElement("span");
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDelay = Math.random() * 2 + "s";
+      starsContainer.appendChild(star);
+    }
+
+    const icons = ["🌙", "⭐", "✨", "🕋", "🐑"];
+
+    function createFloatingIcon() {
+      const icon = document.createElement("div");
+      icon.classList.add("floating");
+      icon.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+      icon.style.left = Math.random() * 100 + "vw";
+      icon.style.animationDuration = 6 + Math.random() * 5 + "s";
+      document.body.appendChild(icon);
+
+      setTimeout(() => {
+        icon.remove();
+      }, 11000);
+    }
+
+    setInterval(createFloatingIcon, 900);
+
+    function celebrate() {
+      for (let i = 0; i < 90; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti");
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = randomColor();
+        piece.style.animationDuration = 2 + Math.random() * 3 + "s";
+        piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, 5000);
+      }
+    }
+
+    function randomColor() {
+      const colors = ["#ffd56b", "#ffffff", "#22c55e", "#38bdf8", "#f97316", "#e879f9"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+  </script>
+
+</body>
+</html>
